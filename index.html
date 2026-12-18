@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexus Barber | Estilo e Personalidade</title>
+
+    <meta name="description" content="Nexus Barber - Estilo, personalidade e qualidade em cada corte.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #090909;
+            --dark: #141414;
+            --card: #1d1d1d;
+            --orange: #f07824;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* MENU */
+
+        header {
+            min-height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #080808;
+            border-bottom: 1px solid #292929;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo span,
+        footer span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--orange);
+            color: #111;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            border-radius: 5px;
+            transition: .3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ff994d;
+            transform: translateY(-3px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* INÍCIO */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+
+            background:
+                linear-gradient(90deg, #080808 10%, rgba(8,8,8,.8) 60%, rgba(8,8,8,.35)),
+                url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600') center/cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .subtitle,
+        .section-title p {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 75px);
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .hero h1 span,
+        .section-title span {
+            color: var(--orange);
+        }
+
+        .description {
+            color: #bbb;
+            max-width: 480px;
+            line-height: 1.9;
+            margin: 25px 0 35px;
+        }
+
+        /* SOBRE */
+
+        .about {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            font-size: clamp(27px, 4vw, 42px);
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        .about > p,
+        .contact > p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--gray);
+            line-height: 2;
+        }
+
+        /* SERVIÇOS */
+
+        .services {
+            background: var(--dark);
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .service-card {
+            background: var(--card);
+            padding: 45px 25px;
+            border: 1px solid #303030;
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 10px 30px rgba(240,120,36,.12);
+        }
+
+        .service-card h3 {
+            color: var(--orange);
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .service-card span {
+            display: block;
+            margin-top: 25px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        /* CONTATO */
+
+        .contact {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 40px 15px;
+            text-align: center;
+            background: #050505;
+            border-top: 1px solid #292929;
+        }
+
+        footer h2 {
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* ANIMAÇÕES */
+
+        .service-card,
+        .btn {
+            will-change: transform;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: #111;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 550px;
+                padding: 60px 7%;
+            }
+
+            .about,
+            .services,
+            .contact {
+                padding: 75px 7%;
+            }
+
+            .service-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <a href="#inicio" class="logo">
+            NEXUS <span>BARBER</span>
+        </a>
+
+          <nav id="navbar">
+    <a href="index.html">Início</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#servicos">Serviços</a>
+    <a href="precos.html">Preços</a>
+    <a href="index.html#contato">Contato</a>
+</nav>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <p class="subtitle">
+                    SUA IMAGEM, NOSSA ARTE
+                </p>
+
+                <h1>
+                    ESTILO NÃO SE<br>
+                    EXPLICA. SE <span>VIVE.</span>
+                </h1>
+
+                <p class="description">
+                    Mais que um corte, uma experiência.
+                    Descubra uma nova maneira de expressar
+                    seu estilo e personalidade.
+                </p>
+
+                <a href="#servicos" class="btn">
+                    Conheça nossos serviços
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="about" id="sobre">
+
+            <div class="section-title">
+
+                <p>QUEM SOMOS</p>
+
+                <h2>
+                    TRADIÇÃO E <span>ESTILO</span>
+                </h2>
+
+            </div>
+
+            <p>
+                A Nexus Barber acredita que cada detalhe
+                faz a diferença. Nosso conceito é unir
+                qualidade, personalidade e estilo em
+                uma experiência diferenciada.
+            </p>
+
+        </section>
+
+        <!-- SERVIÇOS -->
+
+        <section class="services" id="servicos">
+
+            <div class="section-title">
+
+                <p>NOSSOS SERVIÇOS</p>
+
+                <h2>
+                    QUAL É O SEU <span>ESTILO?</span>
+                </h2>
+
+            </div>
+
+            <div class="service-container">
+
+                <article class="service-card">
+
+                    <h3>Corte masculino</h3>
+
+                    <p>
+                        Estilo e precisão em cada detalhe.
+                    </p>
+
+                    <span>Consulte os valores</span>
+
+                </article>
+
+                <article class="service-card">
+
+                    <h3>Barba</h3>
+
+                    <p>
+                        Cuidado e acabamento impecável.
+                    </p>
+
+                    <span>Consulte os valores</span>
+
+                </article>
+
+                <article class="service-card">
+
+                    <h3>Corte + Barba</h3>
+
+                    <p>
+                        Uma experiência completa de cuidado.
+                    </p>
+
+                    <span>Consulte os valores</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTATO -->
+
+        <section class="contact" id="contato">
+
+            <div class="section-title">
+
+                <p>FALE CONOSCO</p>
+
+                <h2>
+                    VAMOS CONVERSAR<span>?</span>
+                </h2>
+
+            </div>
+
+            <p>
+                Em breve, disponibilizaremos nossos
+                canais de contato e novidades.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <h2>
+            NEXUS <span>BARBER</span>
+        </h2>
+
+        <p>
+            © 2026 Nexus Barber.
+            Projeto desenvolvido para fins de portfólio.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const navbar = document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", () => {
+
+            navbar.classList.toggle("active");
+
+            const aberto = navbar.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", aberto);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                aberto ? "Fechar menu" : "Abrir menu"
+            );
+
+            menuToggle.textContent = aberto ? "✕" : "☰";
+
+        });
+
+        // Fechar menu ao clicar em um link
+
+        document.querySelectorAll("#navbar a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navbar.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

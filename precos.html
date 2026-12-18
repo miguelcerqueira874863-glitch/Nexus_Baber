@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Preços | Nexus Barber</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090909;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        header {
+            min-height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #080808;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span,
+        .section-title span {
+            color: #f07824;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #f07824;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 70px;
+            background: linear-gradient(180deg, #171717, #090909);
+        }
+
+        .hero p {
+            color: #f07824;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 55px);
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: #f07824;
+        }
+
+        .hero .description {
+            color: #aaa;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .prices {
+            padding: 70px 10% 100px;
+            text-align: center;
+        }
+
+        .price-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .price-card {
+            background: #1b1b1b;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 40px 25px;
+            transition: .3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px);
+            border-color: #f07824;
+            box-shadow: 0 10px 30px rgba(240,120,36,.12);
+        }
+
+        .price-card h2 {
+            color: #f07824;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: #f07824;
+        }
+
+        .price-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .notice {
+            margin-top: 45px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 35px 15px;
+            text-align: center;
+            background: #050505;
+            border-top: 1px solid #292929;
+        }
+
+        footer span {
+            color: #f07824;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background: #111;
+                padding: 25px;
+                flex-direction: column;
+                text-align: center;
+                z-index: 100;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .price-container {
+                grid-template-columns: 1fr;
+            }
+
+            .prices {
+                padding: 60px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html" class="logo">
+            NEXUS <span>BARBER</span>
+        </a>
+
+        <nav id="navbar">
+            <a href="index.html">Início</a>
+            <a href="index.html#sobre">Sobre</a>
+            <a href="index.html#servicos">Serviços</a>
+            <a href="precos.html" class="active">Preços</a>
+            <a href="index.html#contato">Contato</a>
+        </nav>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <p>NOSSOS VALORES</p>
+
+            <h1>
+                TABELA DE <span>PREÇOS</span>
+            </h1>
+
+            <p class="description">
+                Qualidade, estilo e cuidado em cada serviço.
+                Confira nossas opções.
+            </p>
+
+        </section>
+
+        <section class="prices">
+
+            <div class="price-container">
+
+                <article class="price-card">
+
+                    <h2>Corte masculino</h2>
+
+                    <div class="price">
+                        R$ -- 
+                    </div>
+
+                    <p>
+                        Corte personalizado com acabamento
+                        profissional.
+                    </p>
+
+                </article>
+
+                <article class="price-card">
+
+                    <h2>Barba</h2>
+
+                    <div class="price">
+                        R$ --
+                    </div>
+
+                    <p>
+                        Modelagem e cuidado para sua barba.
+                    </p>
+
+                </article>
+
+                <article class="price-card">
+
+                    <h2>Corte + Barba</h2>
+
+                    <div class="price">
+                        R$ --
+                    </div>
+
+                    <p>
+                        Experiência completa de estilo e cuidado.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p class="notice">
+                Valores demonstrativos. Consulte os preços atualizados.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h2>NEXUS <span>BARBER</span></h2>
+
+        <p>
+            © 2026 Nexus Barber.
+            Projeto desenvolvido para fins de portfólio.
+        </p>
+
+    </footer>
+
+    <script>
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const navbar = document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", () => {
+
+            navbar.classList.toggle("active");
+
+            const aberto = navbar.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", aberto);
+
+            menuToggle.textContent = aberto ? "✕" : "☰";
+
+        });
+
+        document.querySelectorAll("#navbar a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navbar.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
